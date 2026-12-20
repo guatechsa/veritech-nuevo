@@ -126,7 +126,7 @@ export function crearRutasTaller(ctx: Contexto): Router {
   router.post('/auth/cambiar-contrasena', async (req, res) => {
     const datos = validar(z.object({ actual: contrasena, nueva: contrasena }), req.body);
     const s = req.sesionTaller!;
-    if (s.esSoporte) throw new ErrorApp(403, 'SOPORTE_NO_CAMBIA', 'Una sesión de soporte no puede cambiar la contraseña de la persona.');
+    if (s.esSoporte) throw new ErrorApp(403, 'SOPORTE_NO_CAMBIA', 'Una sesión de soporte no puede cambiar la contraseña del colaborador.');
     await cambiarContrasena(ctx, req.taller!, s.usuarioId, s.sesionId, datos.actual, datos.nueva, origenDe(req));
     res.json({ success: true, data: { mensaje: 'Su contraseña se cambió. Se cerraron sus otras sesiones.' } });
   });

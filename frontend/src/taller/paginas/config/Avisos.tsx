@@ -131,7 +131,7 @@ function EditarAviso({ aviso, lista, alCerrar, alGuardar }: { aviso: AvisoConfig
             </div>
           </div>
           <div>
-            <p className="mb-1 text-xs font-medium text-gray-600">Estas personas</p>
+            <p className="mb-1 text-xs font-medium text-gray-600">Estos colaboradores</p>
             <div className="grid max-h-40 gap-1 overflow-y-auto sm:grid-cols-2">
               {lista.personas.map((p) => (
                 <label key={p.id} className="flex items-center gap-2 text-sm" title={p.correo ?? 'No tiene correo registrado'}>

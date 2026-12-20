@@ -403,7 +403,7 @@ export function hojasDeExportacion(): HojaExportada[] {
     },
     {
       nombre: 'Destinatarios de avisos',
-      sql: `SELECT d.tipo_aviso AS "Aviso", r.nombre AS "Rol", c.nombre_completo AS "Persona", d.correo AS "Correo" FROM avisos_destinatarios d LEFT JOIN roles r ON r.id = d.rol_id LEFT JOIN usuarios u ON u.id = d.usuario_id LEFT JOIN colaboradores c ON c.id = u.colaborador_id ORDER BY d.tipo_aviso, d.id`,
+      sql: `SELECT d.tipo_aviso AS "Aviso", r.nombre AS "Rol", c.nombre_completo AS "Colaborador", d.correo AS "Correo" FROM avisos_destinatarios d LEFT JOIN roles r ON r.id = d.rol_id LEFT JOIN usuarios u ON u.id = d.usuario_id LEFT JOIN colaboradores c ON c.id = u.colaborador_id ORDER BY d.tipo_aviso, d.id`,
     },
     {
       nombre: 'Envios programados',
@@ -411,7 +411,7 @@ export function hojasDeExportacion(): HojaExportada[] {
     },
     {
       nombre: 'Destinatarios de envios',
-      sql: `SELECT p.nombre AS "Envio", r.nombre AS "Rol", c.nombre_completo AS "Persona", d.correo AS "Correo" FROM reportes_programados_destinatarios d JOIN reportes_programados p ON p.id = d.reporte_programado_id LEFT JOIN roles r ON r.id = d.rol_id LEFT JOIN usuarios u ON u.id = d.usuario_id LEFT JOIN colaboradores c ON c.id = u.colaborador_id ORDER BY p.nombre, d.id`,
+      sql: `SELECT p.nombre AS "Envio", r.nombre AS "Rol", c.nombre_completo AS "Colaborador", d.correo AS "Correo" FROM reportes_programados_destinatarios d JOIN reportes_programados p ON p.id = d.reporte_programado_id LEFT JOIN roles r ON r.id = d.rol_id LEFT JOIN usuarios u ON u.id = d.usuario_id LEFT JOIN colaboradores c ON c.id = u.colaborador_id ORDER BY p.nombre, d.id`,
     },
     {
       nombre: 'Roles',

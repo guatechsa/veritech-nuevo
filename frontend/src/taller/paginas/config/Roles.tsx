@@ -103,7 +103,7 @@ export function Roles() {
     setMensaje({ texto: '', tipo: 'ok' });
     try {
       await api.patch(`/roles/${elegido}`, { nombre, ...(esAdmin ? {} : { permisos: [...marcados] }) });
-      setMensaje({ texto: 'El rol se guardó. Los cambios valen desde la siguiente acción de cada persona.', tipo: 'ok' });
+      setMensaje({ texto: 'El rol se guardó. Los cambios valen desde la siguiente acción de cada colaborador.', tipo: 'ok' });
       roles.recargar();
     } catch (err) {
       setMensaje({ texto: mensajeDe(err, 'No se pudo guardar'), tipo: 'error' });
@@ -128,7 +128,7 @@ export function Roles() {
 
   return (
     <Seccion titulo="Roles y permisos" acciones={gestiona && <Button onClick={() => setNuevo(true)}>Nuevo rol</Button>}>
-      <p className="text-sm text-gray-600">Cada persona tiene uno o varios roles y cada rol es un conjunto de permisos. Lo que no está marcado está prohibido. Los módulos que su plan no incluye aparecen en gris.</p>
+      <p className="text-sm text-gray-600">Cada colaborador tiene uno o varios roles y cada rol es un conjunto de permisos. Lo que no está marcado está prohibido. Los módulos que su plan no incluye aparecen en gris.</p>
       <Aviso mensaje={roles.error || permisos.error || mensaje.texto} tipo={roles.error || permisos.error || mensaje.tipo === 'error' ? 'error' : 'ok'} />
       <div className="grid gap-4 lg:grid-cols-[18rem_1fr]">
         <ul className="space-y-1 rounded-lg border border-gray-200 bg-white p-2">
@@ -136,7 +136,7 @@ export function Roles() {
             <li key={r.id}>
               <button onClick={() => setElegido(r.id)} className={`flex w-full items-center justify-between rounded-md px-3 py-2 text-left text-sm ${elegido === r.id ? 'bg-primary text-white' : 'hover:bg-gray-100'}`}>
                 <span className="font-medium">{r.nombre}</span>
-                <span className={`text-xs ${elegido === r.id ? 'text-white' : 'text-gray-500'}`}>{r.usuarios} {r.usuarios === 1 ? 'persona' : 'personas'}{r.activo ? '' : ' · inactivo'}</span>
+                <span className={`text-xs ${elegido === r.id ? 'text-white' : 'text-gray-500'}`}>{r.usuarios} {r.usuarios === 1 ? 'colaborador' : 'colaboradores'}{r.activo ? '' : ' · inactivo'}</span>
               </button>
             </li>
           ))}

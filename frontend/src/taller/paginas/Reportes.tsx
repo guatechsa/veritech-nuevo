@@ -190,7 +190,7 @@ function TableroPorRol() {
   };
   return (
     <Seccion titulo="Tablero de inicio por rol">
-      <p className="text-sm text-gray-700">Elija qué tarjetas ve cada rol al entrar. Una tarjeta solo aparece si la persona tiene el permiso de lo que cuenta (el dinero, solo con el permiso de reportes financieros).</p>
+      <p className="text-sm text-gray-700">Elija qué tarjetas ve cada rol al entrar. Una tarjeta solo aparece si el colaborador tiene el permiso de lo que cuenta (el dinero, solo con el permiso de reportes financieros).</p>
       <Aviso mensaje={error || cfg.error} tipo="error" />
       <Aviso mensaje={mensaje} tipo="ok" />
       {(cfg.datos?.roles ?? []).map((r) => (

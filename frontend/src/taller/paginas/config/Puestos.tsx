@@ -183,7 +183,7 @@ export function PuestosYCredenciales() {
     <div className="space-y-8">
       <Aviso mensaje={error || puestos.error || tipos.error || niveles.error} tipo="error" />
       <Seccion titulo="Puestos" acciones={edita && <Button onClick={() => setPEdit('nuevo')}>Nuevo puesto</Button>}>
-        <p className="text-sm text-gray-600">El puesto decide qué se le pide a cada persona: quien es técnico lleva nivel y recibe trabajos; quien maneja equipos puede necesitar credenciales (licencia, certificado interno…).</p>
+        <p className="text-sm text-gray-600">El puesto decide qué se le pide a cada colaborador: quien es técnico lleva nivel y recibe trabajos; quien maneja equipos puede necesitar credenciales (licencia, certificado interno…).</p>
         <Tabla columnas={colPuestos} filas={puestos.datos ?? []} clave={(p) => p.id} vacio="Cargando…" />
       </Seccion>
       <Seccion titulo="Credenciales" acciones={edita && <Button onClick={() => setTEdit('nuevo')}>Nueva credencial</Button>}>

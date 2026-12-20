@@ -64,7 +64,7 @@ interface TipoCred extends Opcion {
   activo: number;
 }
 
-// ── Datos de la persona (mismo formulario para crear y editar) ────────────────────────
+// ── Datos del colaborador (mismo formulario para crear y editar) ────────────────────────
 function Datos({ detalle, alGuardar }: { detalle: Detalle | null; alGuardar: (id: number) => void }) {
   const { api, tiene } = useSesionTaller();
   const sucursales = useLista(() => api.get<Opcion[]>('/sucursales'), [api]);
@@ -257,7 +257,7 @@ function JornadaPropia({ detalle }: { detalle: Detalle }) {
   );
 }
 
-// ── Ausencias de la persona ──────────────────────────────────────────────────────────
+// ── Ausencias del colaborador ──────────────────────────────────────────────────────────
 function AusenciasDe({ detalle }: { detalle: Detalle }) {
   const { api, tiene } = useSesionTaller();
   const lista = useLista(() => api.get<Ausencia[]>(`/ausencias?colaborador_id=${detalle.id}`), [api, detalle.id]);
@@ -320,7 +320,7 @@ function Acceso({ detalle, alCambiar }: { detalle: Detalle; alCambiar: () => voi
       <Aviso mensaje={mensaje.texto} tipo={mensaje.tipo} />
       {u === null ? (
         <>
-          <p className="text-sm text-gray-600">Esta persona todavía no tiene acceso al sistema. Al dárselo recibirá un correo con un enlace para crear su contraseña (nadie ve la contraseña de otra persona).</p>
+          <p className="text-sm text-gray-600">Este colaborador todavía no tiene acceso al sistema. Al dárselo recibirá un correo con un enlace para crear su contraseña (nadie ve la contraseña de otro colaborador).</p>
           {!detalle.correo && <Aviso mensaje="Primero escriba su correo en la pestaña «Datos»." tipo="error" />}
           {selector}
           {gestiona && <Button disabled={sel.length === 0 || !detalle.correo || !detalle.activo} onClick={() => void correr(() => api.post(`/colaboradores/${detalle.id}/acceso`, { roles: sel }), 'Listo: le enviamos el enlace a su correo.')}>Dar acceso</Button>}

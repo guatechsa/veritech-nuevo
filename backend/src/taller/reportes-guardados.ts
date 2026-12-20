@@ -141,13 +141,13 @@ async function validarProgramado(_t: TallerReq, d: DatosProgramado, permisos: Se
   for (const c of correos) if (!CORREO.test(c) || c.length > 150) throw new ErrorValidacion(`«${c}» no es un correo válido`);
   const roles = [...new Set(d.roles)];
   const usuarios = [...new Set(d.usuarios)];
-  if (roles.length + usuarios.length + correos.length === 0) throw new ErrorValidacion('Elija a quién se le envía: un rol, una persona o un correo');
+  if (roles.length + usuarios.length + correos.length === 0) throw new ErrorValidacion('Elija a quién se le envía: un rol, un colaborador o un correo');
   return { nombre, filtros, correos, roles, usuarios, conDinero };
 }
 
 async function guardarDestinatarios(con: PoolConnection, id: number, v: { roles: number[]; usuarios: number[]; correos: string[] }) {
   for (const rid of v.roles) if (!(await una(con, 'SELECT id FROM roles WHERE id = ? AND activo = 1', [rid]))) throw new ErrorValidacion('Alguno de los roles no existe o está desactivado');
-  for (const uid of v.usuarios) if (!(await una(con, 'SELECT id FROM usuarios WHERE id = ? AND activo = 1', [uid]))) throw new ErrorValidacion('Alguna de las personas no existe o no tiene acceso');
+  for (const uid of v.usuarios) if (!(await una(con, 'SELECT id FROM usuarios WHERE id = ? AND activo = 1', [uid]))) throw new ErrorValidacion('Alguno de los colaboradores no existe o no tiene acceso');
   await ejecutar(con, 'DELETE FROM reportes_programados_destinatarios WHERE reporte_programado_id = ?', [id]);
   for (const rid of v.roles) await ejecutar(con, 'INSERT INTO reportes_programados_destinatarios (reporte_programado_id, rol_id) VALUES (?, ?)', [id, rid]);
   for (const uid of v.usuarios) await ejecutar(con, 'INSERT INTO reportes_programados_destinatarios (reporte_programado_id, usuario_id) VALUES (?, ?)', [id, uid]);

@@ -123,7 +123,7 @@ async function validarAusencia(t: TallerReq, colaboradorId: number, desde: strin
   validarFechaRazonable(hasta, 'hasta');
   if (desde > hasta) throw new ErrorValidacion('La fecha final no puede ser antes de la inicial');
   const cruza = await una<{ id: number }>(t.pool, 'SELECT id FROM ausencias WHERE colaborador_id = ? AND id <> ? AND desde <= ? AND hasta >= ? LIMIT 1', [colaboradorId, exceptoId ?? 0, hasta, desde]);
-  if (cruza) throw new ErrorApp(409, 'CONFLICTO', 'Esa persona ya tiene una ausencia en esas fechas.');
+  if (cruza) throw new ErrorApp(409, 'CONFLICTO', 'Ese colaborador ya tiene una ausencia en esas fechas.');
 }
 
 export async function crearAusencia(t: TallerReq, actor: Actor, d: DatosAusencia & { colaborador_id: number; desde: string; hasta: string; tipo: TipoAusencia }) {

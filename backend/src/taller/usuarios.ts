@@ -71,7 +71,7 @@ export async function darAcceso(ctx: Contexto, t: TallerReq, actor: Actor, actor
     if (!c) throw new ErrorNoEncontrado('No se encontró al colaborador');
     if (c.activo !== 1) throw new ErrorApp(409, 'REGLA', 'El colaborador está desactivado: reactívelo antes de darle acceso.');
     if (!c.correo) throw new ErrorApp(409, 'REGLA', 'El colaborador necesita un correo para recibir su acceso.');
-    if (await una(con, 'SELECT id FROM usuarios WHERE colaborador_id = ?', [colaboradorId])) throw new ErrorApp(409, 'CONFLICTO', 'Esta persona ya tiene acceso. Use «Activar» o «Reenviar enlace».');
+    if (await una(con, 'SELECT id FROM usuarios WHERE colaborador_id = ?', [colaboradorId])) throw new ErrorApp(409, 'CONFLICTO', 'Este colaborador ya tiene acceso. Use «Activar» o «Reenviar enlace».');
     await validarRoles(con, roles);
     await exigirQuePuedaOtorgar(con, actorPermisos, roles);
     await exigirCupoDeUsuarios(t, con);

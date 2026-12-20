@@ -490,13 +490,13 @@ export async function actualizarAviso(t: TallerReq, actor: Actor, tipo: string, 
   const roles = [...new Set(d.roles)];
   const usuarios = [...new Set(d.usuarios)];
   if (d.activo && roles.length + usuarios.length + correos.length === 0 && !(def.contextual && d.incluir_contextual)) {
-    throw new ErrorValidacion('Para encender este aviso elija a quién le llega: un rol, una persona o un correo');
+    throw new ErrorValidacion('Para encender este aviso elija a quién le llega: un rol, un colaborador o un correo');
   }
   await transaccion(t.pool, async (con) => {
     const antes = await una<{ activo: number }>(con, 'SELECT activo FROM avisos_config WHERE tipo_aviso = ? FOR UPDATE', [tipo]);
     if (!antes) throw new ErrorNoEncontrado('Ese aviso no existe');
     for (const id of roles) if (!(await una(con, 'SELECT id FROM roles WHERE id = ? AND activo = 1', [id]))) throw new ErrorValidacion('Alguno de los roles no existe o está desactivado');
-    for (const id of usuarios) if (!(await una(con, 'SELECT id FROM usuarios WHERE id = ? AND activo = 1', [id]))) throw new ErrorValidacion('Alguna de las personas no existe o no tiene acceso');
+    for (const id of usuarios) if (!(await una(con, 'SELECT id FROM usuarios WHERE id = ? AND activo = 1', [id]))) throw new ErrorValidacion('Alguno de los colaboradores no existe o no tiene acceso');
     await ejecutar(con, 'UPDATE avisos_config SET activo = ?, asunto = ?, cuerpo = ?, umbral_dias = ?, incluir_contextual = ?, actualizado_por_id = ? WHERE tipo_aviso = ?', [d.activo ? 1 : 0, asunto, cuerpo, d.umbral_dias, d.incluir_contextual ? 1 : 0, actor.usuarioId, tipo]);
     await ejecutar(con, 'DELETE FROM avisos_destinatarios WHERE tipo_aviso = ?', [tipo]);
     for (const id of roles) await ejecutar(con, 'INSERT INTO avisos_destinatarios (tipo_aviso, rol_id) VALUES (?, ?)', [tipo, id]);

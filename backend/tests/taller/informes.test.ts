@@ -217,6 +217,8 @@ describe('reportes', () => {
 describe('exportar a Excel y PDF', () => {
   it('Excel: lleva el nombre del reporte, la empresa, el periodo y cuándo se emitió, con cifras como números con formato', async () => {
     const m = await mundo();
+    // La compra de mundo() lleva la fecha real de hoy; el periodo del reporte es noviembre de 2026, así que se registra una compra dentro de él (si no, la tabla sale vacía en cuanto pasa noviembre).
+    expect((await m.api.post('/compras').send({ proveedor_id: m.proveedor, bodega_id: m.bodega, fecha_documento: '2026-11-10', lineas: [{ material_id: m.material, cantidad: 5, costo_unitario: 10 }] })).status).toBe(201);
     e.reloj.fijo = new Date('2026-11-13T15:30:00Z'); // 09:30 del taller
     const api = m.t.api(await m.t.token());
     const r = await binario(api, '/reporte/compras/exportar?periodo=personalizado&desde=2026-11-01&hasta=2026-11-30&formato=xlsx');

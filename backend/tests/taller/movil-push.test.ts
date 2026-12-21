@@ -14,7 +14,9 @@ let paso = 0;
 /** Adelanta el reloj de la prueba 2 minutos más que la vez anterior (la base redondea las horas al segundo: no se puede enviar «en el mismo instante»). */
 const adelantar = (): void => {
   paso += 1;
-  e.reloj.fijo = new Date(Date.now() + paso * 120000);
+  // Nunca hacia atrás: si la prueba ya fijó una hora más adelante que la real (p. ej. las 14:00 UTC de hoy y
+  // todavía no son), el envío tiene que ocurrir después de ella o los avisos quedan «en el futuro».
+  e.reloj.fijo = new Date(Math.max(Date.now(), e.reloj.fijo?.getTime() ?? 0) + paso * 120000);
 };
 beforeEach(async () => {
   paso = 0;

@@ -2,6 +2,12 @@
 
 Formato `MAYOR.NNN` (estándar GUATECH §1). Cada cambio visible para el cliente sube el contador en 1.
 
+## 4.001 — 2026-12-21
+
+**Cierre de sesión por inactividad.** Si nadie usa el sistema durante 30 minutos, la sesión se cierra sola,
+con un aviso un minuto antes para poder seguir trabajando. Protege las computadoras compartidas y las que
+quedan abiertas. En la aplicación del teléfono el plazo es de 12 horas. Sin migración.
+
 ## 4.000 — en construcción (2026-11-11)
 - Fase 0 (cimientos): repositorio, backend TypeScript estricto, aplicador de migraciones con bloqueo y control de cambios,
   conexión a las bases en UTC, validación de configuración, normalización de texto (mayúsculas sin tildes), fechas razonables,

@@ -1,6 +1,6 @@
 {
   "name": "veritech-backend",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "private": true,
   "description": "VERI-TECH 4.000: API del sistema (plataforma y talleres)",
   "main": "dist/index.js",
